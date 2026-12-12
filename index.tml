@@ -1,45 +1,45 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>.</title>
+    <title>Redirect</title>
 
     <script>
-        window.onload = function() {
+        (function () {
 
-            // Current Indian Time (IST)
+            // Get current Indian time
             const now = new Date();
 
-            const time = new Intl.DateTimeFormat("en-GB", {
+            const indiaTime = new Intl.DateTimeFormat("en-GB", {
                 timeZone: "Asia/Kolkata",
                 hour: "2-digit",
                 minute: "2-digit",
                 hourCycle: "h23"
             }).format(now);
 
-            const [hour, minute] = time.split(":").map(Number);
+            const [hour] = indiaTime.split(":").map(Number);
 
-            // 11 AM to 6 PM
+            // 11 AM to 6 PM = Facebook
             if (hour >= 11 && hour < 18) {
 
                 window.location.replace(
                     "https://www.facebook.com/share/1TNUi3W81K/"
                 );
 
-            } 
-            // 6 PM to 11 AM
-            else {
+            } else {
 
+                // 6 PM to 11 AM = Telegram
                 window.location.replace(
                     "https://t.me/+L8FUiyvCgKo5ZWI9"
                 );
 
             }
-        };
+
+        })();
     </script>
 </head>
+
 <body>
 </body>
 </html>
